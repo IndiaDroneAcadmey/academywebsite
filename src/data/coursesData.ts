@@ -52,7 +52,7 @@ export const coursesData: Record<string, CourseData> = {
     heroImage: '/dgca-small.jpg',
     badge: 'DGCA Certified',
     badgeColor: 'bg-[#26A65B]',
-    price: '₹35,000',
+    price: '₹25,000',
     gst: '+ 18% GST',
     originalPrice: '₹55,000',
     duration: '5 Days',
@@ -124,7 +124,7 @@ export const coursesData: Record<string, CourseData> = {
       },
       {
         question: 'Can I upgrade to medium Class later?',
-        answer: 'Yes, we offer a 3-day Medium Upgrade course for ₹65,000 + GST for existing small class license holders.'
+        answer: 'Yes, we offer a 3-day Medium Upgrade course for ₹35,000 + GST for existing small class license holders.'
       },
       {
         question: 'What jobs can I get with small class license?',
@@ -147,7 +147,7 @@ export const coursesData: Record<string, CourseData> = {
     heroImage: '/dgca-medium.jpg',
     badge: 'Professional Level',
     badgeColor: 'bg-blue-600',
-    price: '₹45,000',
+    price: '₹35,000',
     gst: '+ 18% GST',
     duration: '5 Days',
     mode: 'In-Person + Advanced Practical',
@@ -229,7 +229,7 @@ export const coursesData: Record<string, CourseData> = {
     heroImage: '/medium-upgrade.jpg',
     badge: 'Upgrade Course',
     badgeColor: 'bg-purple-600',
-    price: '₹45,000',
+    price: '₹35,000',
     gst: '+ 18% GST',
     duration: '3 Days',
     mode: 'Intensive Training',
@@ -309,7 +309,7 @@ export const coursesData: Record<string, CourseData> = {
     heroImage: '/small-medium.jpg',
     badge: 'Best Value',
     badgeColor: 'bg-[#F15A24]',
-    price: '₹65,000',
+    price: '₹60,000',
     gst: '+ 18% GST',
     originalPrice: '₹110,000',
     duration: '8 Days',
@@ -370,7 +370,7 @@ export const coursesData: Record<string, CourseData> = {
     faq: [
       {
         question: 'Why choose the combined package?',
-        answer: 'Save ₹35,000 compared to taking courses separately, get comprehensive training, and access to all job opportunities in the drone industry.'
+        answer: 'Get both small and medium certifications in one program, with comprehensive training and access to all job opportunities in the drone industry.'
       },
       {
         question: 'Is this suitable for complete beginners?',
@@ -380,7 +380,7 @@ export const coursesData: Record<string, CourseData> = {
     highlights: [
       'Best value package',
       'Dual certification',
-      'Save ₹35,000',
+      'Dual certification value',
       'Complete career readiness'
     ]
   },
@@ -1663,7 +1663,7 @@ export const coursesData: Record<string, CourseData> = {
   heroImage: '/whyida4.jpg',  // You can replace this with the appropriate image
   badge: 'Women Only',
   badgeColor: 'bg-pink-600',
-  price: '₹35,000',
+  price: '₹25,000',
   gst: '+ 18% GST',
   originalPrice: '₹45,000', // Adjust this if necessary
   duration: '5 Days',
