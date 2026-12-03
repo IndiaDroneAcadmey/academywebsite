@@ -8,10 +8,12 @@ import UpcomingBatchesBanner from '../components/UpcomingBatchesBanner';
 import CollaborationsStrip from '../components/CollaborationsStrip';
 import FinalCTAFooter from '../components/FinalCTAFooter';
 import InstitutionalCurriculumSection from '../components/Circullam';
+import PromoPopup from '../components/PromoPopup';
 
 const HomePage: React.FC = () => {
   return (
     <>
+      <PromoPopup />
       <VideoHeroSection />
       <CourseOverview />
       <WhyIDASection />

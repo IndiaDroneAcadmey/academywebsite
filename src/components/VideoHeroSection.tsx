@@ -39,25 +39,25 @@ const VideoHeroSection: React.FC = () => {
 
   return (
     <>
-      <section className="relative h-[87vh] w-full overflow-hidden">
-        {/* Background Video - covers full screen */}
-        <div className="absolute inset-0 z-0 overflow-hidden">
+      <section className="relative min-h-[560px] h-[87vh] w-full overflow-hidden bg-black">
+        {/* Background Video - covers full container at any aspect ratio or zoom */}
+        <div className="absolute inset-0 z-0 overflow-hidden [container-type:size]">
           <iframe
             src="https://www.youtube.com/embed/eud60W_tjOQ?autoplay=1&mute=1&controls=0&loop=1&playlist=eud60W_tjOQ"
-
-            className="w-[130vw] h-full object-cover transform -translate-x-1/6"
+            className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[max(100cqw,calc(100cqh*16/9))] h-[max(100cqh,calc(100cqw*9/16))] max-w-none"
             title="Drone Background Video"
             frameBorder="0"
             allow="autoplay; encrypted-media"
             allowFullScreen
           ></iframe>
 
-          {/* Gradient from left to right */}
-          <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/70 to-transparent"></div>
+          {/* Subtle gradients for text readability without blacking out the video */}
+          <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/30 to-transparent"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
         </div>
 
         {/* Foreground Content */}
-        <div className="relative z-10 max-w-7xl h-full mx-auto px-4 sm:px-6 lg:px-8 flex items-end pb-[6vh]">
+        <div className="relative z-10 w-full h-full mx-auto px-4 sm:px-8 lg:px-14 xl:px-20 flex items-end pb-[6vh]">
           <div className="max-w-2xl text-white">
             {/* Badge */}
             <div className="inline-flex items-center bg-white/10 backdrop-blur-sm border border-white/20 text-white px-3 py-1.5 rounded-full text-xs font-medium mb-8">
