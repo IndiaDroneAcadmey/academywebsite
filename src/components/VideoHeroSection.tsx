@@ -39,11 +39,11 @@ const VideoHeroSection: React.FC = () => {
 
   return (
     <>
-      <section className="relative min-h-[560px] h-[87vh] w-full overflow-hidden bg-black">
+      <section className="relative min-h-[560px] h-[87vh] w-full overflow-hidden">
         {/* Background Video - covers full container at any aspect ratio or zoom */}
         <div className="absolute inset-0 z-0 overflow-hidden [container-type:size]">
           <iframe
-            src="https://www.youtube.com/embed/eud60W_tjOQ?autoplay=1&mute=1&controls=0&loop=1&playlist=eud60W_tjOQ"
+            src="https://www.youtube.com/embed/eud60W_tjOQ?autoplay=1&mute=1&controls=0&loop=1&playlist=eud60W_tjOQ&modestbranding=1&rel=0&showinfo=0&iv_load_policy=3&disablekb=1&fs=0&playsinline=1"
             className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[max(100cqw,calc(100cqh*16/9))] h-[max(100cqh,calc(100cqw*9/16))] max-w-none"
             title="Drone Background Video"
             frameBorder="0"

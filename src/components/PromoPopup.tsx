@@ -72,38 +72,67 @@ const PromoPopup: React.FC = () => {
       aria-modal="true"
       aria-label="Year-End Special Offer Promotional Posters"
       onClick={handleClose}
-      className="fixed inset-0 z-[9999] flex items-start sm:items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto"
+      className="fixed inset-0 z-[9999] flex items-start sm:items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-6 lg:p-8 overflow-y-auto"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-4xl my-auto bg-white rounded-2xl shadow-2xl p-3 pt-12 sm:p-5 sm:pt-12"
+        className="relative w-full max-w-4xl xl:max-w-5xl 2xl:max-w-6xl my-auto bg-white rounded-2xl border-2 border-gray-200 shadow-2xl overflow-hidden"
       >
-        <button
-          type="button"
-          onClick={handleClose}
-          aria-label="Close promotional popup"
-          className="absolute top-2.5 right-2.5 z-10 flex items-center justify-center w-9 h-9 rounded-full bg-gray-900 text-white hover:bg-[#F15A24] transition-colors duration-200 shadow-md focus:outline-none focus:ring-2 focus:ring-[#F15A24] focus:ring-offset-2"
-        >
-          <X className="w-5 h-5" />
-        </button>
+        {/* Top bar with offer title and clearly visible close button */}
+        <div className="flex items-center justify-between px-4 py-3 sm:px-6 sm:py-3.5 bg-gradient-to-r from-[#0B1F3A] to-[#132F54] border-b border-gray-200">
+          <div className="flex items-center gap-2.5 pr-4">
+            <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#F15A24] shrink-0" />
+            <p className="text-white text-xs sm:text-sm md:text-base font-semibold tracking-wide">
+              Special Offers — Click a poster to explore courses
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={handleClose}
+            aria-label="Close promotional popup"
+            className="shrink-0 flex items-center justify-center w-9 h-9 rounded-full bg-white text-gray-900 hover:bg-[#F15A24] hover:text-white transition-colors duration-200 shadow-md focus:outline-none focus:ring-2 focus:ring-[#F15A24] focus:ring-offset-2 focus:ring-offset-[#0B1F3A]"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
-          {PROMO_POSTERS.map((poster) => (
+        {/* Posters grid with visible divider line and gap */}
+        <div className="p-3 sm:p-5 lg:p-6 bg-gray-50">
+          <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-stretch gap-4 sm:gap-5 lg:gap-6">
             <Link
-              key={poster.id}
-              to={poster.href}
+              to={PROMO_POSTERS[0].href}
               onClick={handleClose}
-              aria-label={poster.alt}
-              className="group block rounded-xl overflow-hidden bg-gray-50 ring-1 ring-black/10 hover:ring-2 hover:ring-[#F15A24] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#F15A24]"
+              aria-label={PROMO_POSTERS[0].alt}
+              className="group flex items-center justify-center rounded-xl overflow-hidden bg-white border-2 border-gray-300 shadow-md hover:border-[#F15A24] hover:shadow-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#F15A24]"
             >
               <img
-                src={poster.src}
-                alt={poster.alt}
+                src={PROMO_POSTERS[0].src}
+                alt={PROMO_POSTERS[0].alt}
                 decoding="async"
-                className="w-full h-auto max-h-none md:max-h-[78vh] object-contain mx-auto block transition-transform duration-200 group-hover:scale-[1.01]"
+                className="w-full h-auto md:max-h-[75vh] object-contain block transition-transform duration-200 group-hover:scale-[1.01]"
               />
             </Link>
-          ))}
+
+            {/* Visible divider line between both posters */}
+            <div
+              aria-hidden="true"
+              className="h-px w-full bg-gray-300 md:h-auto md:w-px md:self-stretch"
+            />
+
+            <Link
+              to={PROMO_POSTERS[1].href}
+              onClick={handleClose}
+              aria-label={PROMO_POSTERS[1].alt}
+              className="group flex items-center justify-center rounded-xl overflow-hidden bg-white border-2 border-gray-300 shadow-md hover:border-[#F15A24] hover:shadow-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#F15A24]"
+            >
+              <img
+                src={PROMO_POSTERS[1].src}
+                alt={PROMO_POSTERS[1].alt}
+                decoding="async"
+                className="w-full h-auto md:max-h-[75vh] object-contain block transition-transform duration-200 group-hover:scale-[1.01]"
+              />
+            </Link>
+          </div>
         </div>
       </div>
     </div>
