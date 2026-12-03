@@ -2718,8 +2718,253 @@ export const coursesData: Record<string, CourseData> = {
     'Custom topics based on college/agency'
   ]
 },
-
-
-
-
+  'ttt-small': {
+    id: 'ttt-small',
+    title: 'TTT Training Course (Small Class)',
+    subtitle: 'Train the Trainer Programme for Small Class Drones (Up to 25kg)',
+    description: 'Become a certified drone instructor with our Train the Trainer (TTT) Small Class programme. Designed for experienced pilots looking to teach and certify aspiring drone operators at RPTOs and training academies.',
+    heroImage: '/dgca-small.jpg',
+    badge: 'Instructor Training',
+    badgeColor: 'bg-[#F15A24]',
+    price: '₹45,000',
+    gst: '+ 18% GST',
+    originalPrice: '₹75,000',
+    duration: '10 Days',
+    mode: 'In-Person + Practical',
+    certificate: 'DGCA Small Class Instructor Certification',
+    language: 'English / Hindi / Telugu',
+    locations: ['Hyderabad'],
+    level: 'Advanced',
+    learningOutcomes: [
+      'Instructional methodology and classroom delivery skills',
+      'DGCA RPTO training standards and compliance',
+      'Ground school teaching techniques for small class drones',
+      'Simulator instruction and student evaluation',
+      'Supervised live flight instruction and safety oversight',
+      'Emergency scenario demonstration and debriefing',
+      'Curriculum planning and trainee assessment',
+      'Career readiness for RPTO and academy instructor roles'
+    ],
+    courseFeatures: [
+      {
+        icon: 'Award',
+        title: 'Instructor Certification',
+        description: 'Qualify to train aspiring pilots in the Small Class category'
+      },
+      {
+        icon: 'Users',
+        title: 'Pedagogy & Mentorship',
+        description: 'Learn structured instructional techniques from senior instructors'
+      },
+      {
+        icon: 'Plane',
+        title: 'Hands-On Flight Instruction',
+        description: 'Practical coaching on small class training drones'
+      },
+      {
+        icon: 'Briefcase',
+        title: 'RPTO Career Pathways',
+        description: 'Guidance for instructor opportunities across training academies'
+      }
+    ],
+    batchDates: [
+      {
+        startDate: 'Upcoming Batch',
+        endDate: '10 Days',
+        location: 'Hyderabad',
+        seatsLeft: 6,
+        totalSeats: 15
+      }
+    ],
+    instructor: {
+      name: 'Chief Flight Instructor',
+      image: 'https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=300',
+      title: 'Chief Flight Instructor',
+      experience: '15+ Years in Aviation & Drone Training',
+      description: 'Senior DGCA-certified instructor specializing in instructor development and RPTO operations.',
+      credentials: ['DGCA Certified Instructor', 'Commercial Pilot License', '2000+ Flight Hours', 'Drone Safety Expert']
+    },
+    faq: [
+      {
+        question: 'Who is eligible for the TTT Small Class course?',
+        answer: 'Candidates with a valid Remote Pilot Certificate (Small Class) and required flying experience looking to become certified instructors.'
+      },
+      {
+        question: 'Does this include both theory and practical instruction practice?',
+        answer: 'Yes, the programme covers classroom teaching, simulator coaching, and supervised field flight instruction.'
+      }
+    ],
+    highlights: [
+      'Train the Trainer (TTT) Small Class curriculum',
+      'Hands-on flight & simulator instruction practice',
+      'DGCA-aligned RPTO teaching standards',
+      'Career guidance for drone training academies'
+    ]
+  },
+  'ttt-medium': {
+    id: 'ttt-medium',
+    title: 'TTT Training Course (Medium Class)',
+    subtitle: 'Train the Trainer Programme for Medium Class Drones (25kg to 50kg)',
+    description: 'Advance your instructional career with our Train the Trainer (TTT) Medium Class programme. Gain the expertise required to train and mentor pilots on medium-category commercial and industrial drones.',
+    heroImage: '/dgca-medium.jpg',
+    badge: 'Instructor Training',
+    badgeColor: 'bg-blue-600',
+    price: '₹50,000',
+    gst: '+ 18% GST',
+    originalPrice: '₹90,000',
+    duration: '10 Days',
+    mode: 'In-Person + Practical',
+    certificate: 'DGCA Medium Class Instructor Certification',
+    language: 'English / Hindi / Telugu',
+    locations: ['Hyderabad'],
+    level: 'Advanced',
+    learningOutcomes: [
+      'Medium-category drone instructional methodology',
+      'Heavy-payload safety protocols and risk management',
+      'DGCA RPTO compliance for medium class training',
+      'Simulator coaching for medium class operations',
+      'Supervised live flight instruction on medium drones',
+      'Pre-flight, in-flight, and emergency instruction techniques',
+      'Trainee evaluation and skill certification',
+      'Industrial & agricultural training delivery'
+    ],
+    courseFeatures: [
+      {
+        icon: 'Award',
+        title: 'Medium Class Instructor Cert',
+        description: 'Qualify to instruct pilots on medium-category drones (25kg–50kg)'
+      },
+      {
+        icon: 'Users',
+        title: 'Expert Faculty Guidance',
+        description: 'Train directly with experienced Chief Flight Instructors'
+      },
+      {
+        icon: 'Plane',
+        title: 'Medium Drone Fleet Access',
+        description: 'Practical instructional sessions on medium class drones'
+      },
+      {
+        icon: 'Briefcase',
+        title: 'Industry & RPTO Placement',
+        description: 'Support for instructor roles at RPTOs and enterprise academies'
+      }
+    ],
+    batchDates: [
+      {
+        startDate: 'Upcoming Batch',
+        endDate: '10 Days',
+        location: 'Hyderabad',
+        seatsLeft: 5,
+        totalSeats: 12
+      }
+    ],
+    instructor: {
+      name: 'Chief Flight Instructor',
+      image: 'https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=300',
+      title: 'Chief Flight Instructor',
+      experience: '15+ Years in Aviation & Drone Training',
+      description: 'Senior DGCA-certified instructor specializing in medium-category drone operations and instructor development.',
+      credentials: ['DGCA Certified Instructor', 'Commercial Pilot License', '2000+ Flight Hours', 'Drone Safety Expert']
+    },
+    faq: [
+      {
+        question: 'What is the difference between TTT Small Class and TTT Medium Class?',
+        answer: 'TTT Medium Class qualifies you to train pilots on heavier medium-category drones (above 25kg up to 50kg) used in agriculture, logistics, and industrial missions.'
+      },
+      {
+        question: 'Are medium-category drones provided during training?',
+        answer: 'Yes, all required medium class training drones and simulators are provided on campus.'
+      }
+    ],
+    highlights: [
+      'Train the Trainer (TTT) Medium Class curriculum',
+      'Medium-category flight & safety instruction',
+      'DGCA-aligned RPTO training standards',
+      'Hands-on coaching with experienced instructors'
+    ]
+  },
+  'refresher-course': {
+    id: 'refresher-course',
+    title: 'Refresher Course',
+    subtitle: 'Small Category Refresher Training — Upgrade Your Flying Skills & Knowledge',
+    description: 'Designed for certified drone pilots who want to refresh their flying proficiency, update their regulatory knowledge, and sharpen emergency handling skills with hands-on simulator and field practice.',
+    heroImage: '/simulator.png',
+    badge: 'Refresher',
+    badgeColor: 'bg-[#26A65B]',
+    price: '₹20,000',
+    gst: '+ 18% GST',
+    originalPrice: '₹30,000',
+    duration: '3 Days',
+    mode: 'In-Person + Practical',
+    certificate: 'Refresher Training Certificate',
+    language: 'English / Hindi / Telugu',
+    locations: ['Hyderabad'],
+    level: 'Intermediate',
+    learningOutcomes: [
+      'Updated DGCA regulations and airspace rules',
+      'Precision flight maneuvers and manual control',
+      'Emergency procedure drills and fail-safe recovery',
+      'Simulator refresher and weather handling',
+      'Pre-flight inspection and battery safety',
+      'Mission planning best practices',
+      'Live field flying confidence building',
+      'Skill assessment and performance feedback'
+    ],
+    courseFeatures: [
+      {
+        icon: 'Clock',
+        title: 'Focused 3-Day Format',
+        description: 'Quickly refresh your practical and theoretical skills'
+      },
+      {
+        icon: 'Plane',
+        title: 'Live Flight Practice',
+        description: 'Hands-on flying sessions to rebuild precision and confidence'
+      },
+      {
+        icon: 'Users',
+        title: 'Instructor Feedback',
+        description: 'Personalized skill evaluation from certified instructors'
+      },
+      {
+        icon: 'Award',
+        title: 'Completion Certificate',
+        description: 'Official refresher training certificate from India Drone Academy'
+      }
+    ],
+    batchDates: [
+      {
+        startDate: 'Upcoming Batch',
+        endDate: '3 Days',
+        location: 'Hyderabad',
+        seatsLeft: 8,
+        totalSeats: 15
+      }
+    ],
+    instructor: {
+      name: 'Chief Flight Instructor',
+      image: 'https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=300',
+      title: 'Chief Flight Instructor',
+      experience: '15+ Years in Aviation & Drone Training',
+      description: 'Senior DGCA-certified instructor dedicated to helping pilots stay sharp, compliant, and mission-ready.',
+      credentials: ['DGCA Certified Instructor', 'Commercial Pilot License', '2000+ Flight Hours', 'Drone Safety Expert']
+    },
+    faq: [
+      {
+        question: 'Who should take the Refresher Course?',
+        answer: 'Certified drone pilots who have had a gap in flying or want to update their skills, regulatory knowledge, and emergency handling.'
+      },
+      {
+        question: 'Does the Refresher Course include live drone flying?',
+        answer: 'Yes, it includes both simulator refresher sessions and supervised live field flying.'
+      }
+    ],
+    highlights: [
+      'Small category flying & regulatory refresher',
+      'Simulator and live field flight sessions',
+      'Emergency & safety drill practice',
+      'Personalized instructor assessment'
+    ]
+  }
 };
