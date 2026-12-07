@@ -52,9 +52,9 @@ export const coursesData: Record<string, CourseData> = {
     heroImage: '/dgca-small.jpg',
     badge: 'DGCA Certified',
     badgeColor: 'bg-[#26A65B]',
-    price: '₹25,000',
+    price: '₹15,000',
     gst: '+ 18% GST',
-    originalPrice: '₹55,000',
+    originalPrice: '₹25,000',
     duration: '5 Days',
     mode: 'In-Person + Practical',
     certificate: 'DGCA Small Class License',
@@ -124,7 +124,7 @@ export const coursesData: Record<string, CourseData> = {
       },
       {
         question: 'Can I upgrade to medium Class later?',
-        answer: 'Yes, we offer a 3-day Medium Upgrade course for ₹35,000 + GST for existing small class license holders.'
+        answer: 'Yes, we offer a 3-day Medium Upgrade course for ₹20,000 + GST for existing small class license holders.'
       },
       {
         question: 'What jobs can I get with small class license?',
@@ -147,8 +147,9 @@ export const coursesData: Record<string, CourseData> = {
     heroImage: '/dgca-medium.jpg',
     badge: 'Professional Level',
     badgeColor: 'bg-blue-600',
-    price: '₹35,000',
+    price: '₹20,000',
     gst: '+ 18% GST',
+    originalPrice: '₹35,000',
     duration: '5 Days',
     mode: 'In-Person + Advanced Practical',
     certificate: 'DGCA Medium Class License',
