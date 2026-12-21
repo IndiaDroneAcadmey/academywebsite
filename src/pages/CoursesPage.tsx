@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { ArrowRight, Filter, Plane, Wheat, Users, Clock, Award, MapPin, Percent, Calendar, Settings, Download, Camera, Wrench, Monitor, Target, Zap, Building } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import DownloadBrochureForm from '../components/DownloadBrochureForm';
+import { coursesData } from '../data/coursesData';
 
 // Define Course Interface
 interface Course {
@@ -14,6 +15,7 @@ interface Course {
   description: string;
   duration: string;
   price: string;
+  originalPrice?: string;
   gst: string;
   level: string;
   icon: React.ComponentType<{ className?: string }>;
@@ -617,7 +619,11 @@ const CoursesPage: React.FC = () => {
       <section className="py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredCourses.map((course, index) => (
+            {filteredCourses.map((course, index) => {
+              const slug = course.link.replace('/courses/', '');
+              const originalPrice = course.originalPrice ?? coursesData[slug]?.originalPrice;
+
+              return (
               <div
                 key={course.id}
                 className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden group cursor-pointer flex flex-col"
@@ -638,9 +644,16 @@ const CoursesPage: React.FC = () => {
                   <div className="absolute top-4 right-4 bg-white bg-opacity-90 p-2 rounded-full">
                     <course.icon className="w-5 h-5 text-[#26A65B]" />
                   </div>
-                  <div className="absolute bottom-4 right-4 bg-white bg-opacity-90 px-3 py-1 rounded-full">
-                    <div className="text-[#F15A24] font-bold text-xs">{course.price}</div>
-                    <div className="text-gray-600 text-xs">{course.gst}</div>
+                  <div className="absolute bottom-4 right-4 bg-white bg-opacity-95 px-3 py-1.5 rounded-xl shadow-sm text-right">
+                    <div className="flex items-center justify-end gap-1.5">
+                      {originalPrice && (
+                        <span className="text-gray-400 line-through text-xs font-medium">
+                          {originalPrice}
+                        </span>
+                      )}
+                      <span className="text-[#F15A24] font-bold text-sm">{course.price}</span>
+                    </div>
+                    <div className="text-gray-600 text-[11px] leading-tight">{course.gst}</div>
                   </div>
                 </div>
 
@@ -695,7 +708,8 @@ const CoursesPage: React.FC = () => {
                   </button>
                 </div>
               </div>
-            ))}
+              );
+            })}
 
             {filteredCourses.length === 0 && (
               <div className="text-center py-12 col-span-full">
