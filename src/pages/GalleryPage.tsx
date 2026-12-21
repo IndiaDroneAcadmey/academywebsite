@@ -42,7 +42,7 @@ async function bakeThumbWatermark(
   src: string,
   targetW = 1200,
   targetH = 675,
-  logoSrc = '/logonew.png'  // Path to your logo image for watermark
+  logoSrc = '/IDA.png'  // Path to your logo image for watermark
 ): Promise<string> {
   const res = await fetch(src, { mode: 'cors', cache: 'force-cache' });
   if (!res.ok || res.type === 'opaque') throw new Error('CORS blocked');

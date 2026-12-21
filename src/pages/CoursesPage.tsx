@@ -624,90 +624,90 @@ const CoursesPage: React.FC = () => {
               const originalPrice = course.originalPrice ?? coursesData[slug]?.originalPrice;
 
               return (
-              <div
-                key={course.id}
-                className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden group cursor-pointer flex flex-col"
-                style={{ animationDelay: `${index * 100}ms` }}
-                onClick={() => handleCourseClick(course.link)}
-              >
-                <div className="relative h-48 overflow-hidden">
-                  <img
-                    src={course.image}
-                    alt={course.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
-                  <div className={`absolute top-4 left-4 ${course.badgeColor} text-white px-2 py-1 rounded-full text-sm font-medium`}>
-                    {course.badge}
-                  </div>
-                  <div className="absolute top-4 right-4 bg-white bg-opacity-90 p-2 rounded-full">
-                    <course.icon className="w-5 h-5 text-[#26A65B]" />
-                  </div>
-                  <div className="absolute bottom-4 right-4 bg-white bg-opacity-95 px-3 py-1.5 rounded-xl shadow-sm text-right">
-                    <div className="flex items-center justify-end gap-1.5">
-                      {originalPrice && (
-                        <span className="text-gray-400 line-through text-xs font-medium">
-                          {originalPrice}
-                        </span>
-                      )}
-                      <span className="text-[#F15A24] font-bold text-sm">{course.price}</span>
+                <div
+                  key={course.id}
+                  className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden group cursor-pointer flex flex-col"
+                  style={{ animationDelay: `${index * 100}ms` }}
+                  onClick={() => handleCourseClick(course.link)}
+                >
+                  <div className="relative h-48 overflow-hidden">
+                    <img
+                      src={course.image}
+                      alt={course.title}
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                    <div className={`absolute top-4 left-4 ${course.badgeColor} text-white px-2 py-1 rounded-full text-sm font-medium`}>
+                      {course.badge}
                     </div>
-                    <div className="text-gray-600 text-[11px] leading-tight">{course.gst}</div>
+                    <div className="absolute top-4 right-4 bg-white bg-opacity-90 p-2 rounded-full">
+                      <course.icon className="w-5 h-5 text-[#26A65B]" />
+                    </div>
+                    <div className="absolute bottom-4 right-4 bg-white bg-opacity-95 px-3 py-1.5 rounded-xl shadow-sm text-right">
+                      <div className="flex items-center justify-end gap-1.5">
+                        {originalPrice && (
+                          <span className="text-gray-400 line-through text-xs font-medium">
+                            {originalPrice}
+                          </span>
+                        )}
+                        <span className="text-[#F15A24] font-bold text-sm">{course.price}</span>
+                      </div>
+                      <div className="text-gray-600 text-[11px] leading-tight">{course.gst}</div>
+                    </div>
                   </div>
-                </div>
 
-                <div className="p-4 flex-1">
-                  <div className="text-xs text-[#F15A24] font-bold mb-2">{course.Class}</div>
-                  <h3 className="text-lg font-bold text-gray-900 mb-2">{course.title}</h3>
-                  <p className="text-gray-600 mb-4 line-clamp-2">{course.description}</p>
-                  <div className="flex items-center justify-between text-sm text-gray-500 mb-4">
-                    <div className="flex items-center">
-                      <Clock className="w-4 h-4 mr-1" />
-                      <span>{course.duration}</span>
+                  <div className="p-4 flex-1">
+                    <div className="text-xs text-[#F15A24] font-bold mb-2">{course.Class}</div>
+                    <h3 className="text-lg font-bold text-gray-900 mb-2">{course.title}</h3>
+                    <p className="text-gray-600 mb-4 line-clamp-2">{course.description}</p>
+                    <div className="flex items-center justify-between text-sm text-gray-500 mb-4">
+                      <div className="flex items-center">
+                        <Clock className="w-4 h-4 mr-1" />
+                        <span>{course.duration}</span>
+                      </div>
+                      <div className="flex items-center">
+                        <Award className="w-4 h-4 mr-1" />
+                        <span>{course.level}</span>
+                      </div>
                     </div>
-                    <div className="flex items-center">
-                      <Award className="w-4 h-4 mr-1" />
-                      <span>{course.level}</span>
+                    <div className="mb-4">
+                      <div className="flex gap-2 flex-wrap">
+                        {course.features.slice(0, 3).map((feature, idx) => (
+                          <span key={idx} className="bg-gray-100 text-gray-700 px-2 py-1 rounded text-xs">
+                            {feature}
+                          </span>
+                        ))}
+                        {course.features.length > 3 && (
+                          <span className="text-gray-500 text-xs">+{course.features.length - 3} more</span>
+                        )}
+                      </div>
                     </div>
                   </div>
-                  <div className="mb-4">
-                    <div className="flex gap-2 flex-wrap">
-                      {course.features.slice(0, 3).map((feature, idx) => (
-                        <span key={idx} className="bg-gray-100 text-gray-700 px-2 py-1 rounded text-xs">
-                          {feature}
-                        </span>
-                      ))}
-                      {course.features.length > 3 && (
-                        <span className="text-gray-500 text-xs">+{course.features.length - 3} more</span>
-                      )}
-                    </div>
-                  </div>
-                </div>
 
-                <div className="flex gap-2 p-4">
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleCourseClick(course.link);
-                    }}
-                    className="flex-1 bg-[#F15A24] hover:bg-[#D64A1A] text-white font-bold py-2 px-4 rounded-lg transition-all duration-200 flex items-center justify-center group"
-                  >
-                    View Details
-                    <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform duration-200" />
-                  </button>
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      openModal(course);
-                    }}
-                    className="flex-1 bg-white border border-[#F15A24] text-[#F15A24] hover:bg-[#F15A24] hover:text-white font-bold py-2 px-4 rounded-lg transition-all duration-200 flex items-center justify-center"
-                  >
-                    <Download className="w-4 h-4 mr-2" />
-                    Brochure
-                  </button>
+                  <div className="flex gap-2 p-4">
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleCourseClick(course.link);
+                      }}
+                      className="flex-1 bg-[#F15A24] hover:bg-[#D64A1A] text-white font-bold py-2 px-4 rounded-lg transition-all duration-200 flex items-center justify-center group"
+                    >
+                      View Details
+                      <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform duration-200" />
+                    </button>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        openModal(course);
+                      }}
+                      className="flex-1 bg-white border border-[#F15A24] text-[#F15A24] hover:bg-[#F15A24] hover:text-white font-bold py-2 px-4 rounded-lg transition-all duration-200 flex items-center justify-center"
+                    >
+                      <Download className="w-4 h-4 mr-2" />
+                      Brochure
+                    </button>
+                  </div>
                 </div>
-              </div>
               );
             })}
 
