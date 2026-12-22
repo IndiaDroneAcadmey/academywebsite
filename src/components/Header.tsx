@@ -83,7 +83,7 @@ const Header: React.FC = () => {
             <div className="flex-shrink-0">
               <button onClick={() => handleNavigation('/')} className="flex items-center">
                 <img
-                  src="/DRONE ACADEMY_White.png"
+                  src="/IDA.png"
                   alt="India Drone Academy Logo"
                   className="h-12 w-auto transition-all duration-300"
                 />
@@ -253,7 +253,7 @@ const Header: React.FC = () => {
       >
         <div className="flex flex-col h-full">
           <div className="flex items-center justify-between p-6 border-b border-gray-200 bg-gray-50">
-            <img src="/DRONE ACADEMY_White.png" alt="India Drone Academy Logo" className="h-10 w-auto" />
+            <img src="/IDA.png" alt="India Drone Academy Logo" className="h-10 w-auto" />
             <button
               onClick={closeMenu}
               className="p-2 rounded-md hover:bg-gray-200 transition-colors duration-200"
