@@ -1,20 +1,12 @@
 // WorkshopRegistrationPage.tsx
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React from 'react';
 import Header from '../components/Header'; // Assuming Header component exists
 import Footer from '../components/Footer'; // Assuming Footer component exists
 import {
-  User,
-  Mail,
   Phone,
-  MapPin,
-  Calendar,
   GraduationCap,
-  Building,
-  FileText,
   Award,
   Users,
-  Contact,
   Target,
   CheckCircle,
   ArrowRight,
@@ -25,86 +17,6 @@ import {
 } from 'lucide-react';
 
 const WorkshopRegistrationPage: React.FC = () => {
-  const navigate = useNavigate();
-  const [formData, setFormData] = useState({
-    fullName: '',
-    gender: '',
-    educationLevel: '',
-    dob: '', // Expecting format like "14th August 1994"
-    collegeName: '',
-    aadhaarNumber: '',
-    email: '',
-    phoneNumber: '',
-    residentialAddress: '',
-    declaration: false
-  });
-
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-    const { name, value, type } = e.target as HTMLInputElement;
-    if (type === 'checkbox') {
-      const checked = (e.target as HTMLInputElement).checked;
-      setFormData(prevState => ({
-        ...prevState,
-        [name]: checked
-      }));
-    } else {
-      setFormData(prevState => ({
-        ...prevState,
-        [name]: value
-      }));
-    }
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-
-    // Simple client-side validation
-    if (!formData.fullName || !formData.gender || !formData.educationLevel ||
-        !formData.dob || !formData.collegeName || !formData.aadhaarNumber ||
-        !formData.email || !formData.phoneNumber || !formData.residentialAddress ||
-        !formData.declaration) {
-      alert("Please fill in all required fields marked with *.");
-      setIsSubmitting(false);
-      return;
-    }
-
-    try {
-      // TODO: Replace with your actual API endpoint for workshop registration
-      const response = await fetch("https://your-api-endpoint-for-workshop/postworkshopregistration", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(formData)
-      });
-
-      const result = await response.json();
-      if (response.ok) {
-        console.log("Workshop Registration successful:", result);
-        setIsSubmitted(true);
-        // Optional: Scroll to top or a confirmation section
-        setTimeout(() => {
-          document.getElementById("internship-form")?.scrollIntoView({ // Changed ID to match InternshipPage
-            behavior: "smooth",
-            block: "start"
-          });
-        }, 100);
-      } else {
-        console.error("Workshop Registration failed:", result.error);
-        alert("Registration failed: " + (result.error || "Unknown error"));
-      }
-    } catch (error) {
-      console.error("Network error during Workshop Registration:", error);
-      alert("Something went wrong. Please try again later.");
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
   const benefits = [
     {
       icon: Award,
@@ -143,19 +55,6 @@ const WorkshopRegistrationPage: React.FC = () => {
     }
   ];
 
-  const educationLevels = [
-    { value: '', label: 'Select Education Level' },
-    { value: '10th', label: '10th Standard' },
-    { value: '12th', label: '12th Standard (Intermediate)' },
-    { value: 'diploma', label: 'Diploma' },
-    { value: 'btech', label: 'B.Tech / B.E.' },
-    { value: 'bca', label: 'BCA' },
-    { value: 'bba', label: 'BBA' },
-    { value: 'mtech', label: 'M.Tech / M.E.' },
-    { value: 'mca', label: 'MCA' },
-    { value: 'mba', label: 'MBA' },
-    { value: 'other', label: 'Other' }
-  ];
 
   return (
     <div className="min-h-screen bg-white">
@@ -369,275 +268,26 @@ const WorkshopRegistrationPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Registration Form - This is the section where fields are changed */}
-      <section id="internship-form" className="py-16 lg:py-24 bg-white"> {/* Kept ID from InternshipPage */}
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-2xl p-8 lg:p-12 shadow-lg border border-gray-100">
-            {!isSubmitted ? (
-              <>
-                {/* Title Section */}
-                <div className="text-center mb-12">
-                  <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
-                    Workshop Registration
-                  </h2>
-                  <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-                    Please fill in your details to register for the workshop.
-                  </p>
-                </div>
-
-                {/* Form Starts */}
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  {/* Personal Details Section */}
-                  <div className="border-l-2 border-orange-500 pl-3">
-                    <h2 className="text-lg font-bold text-gray-800 mb-3">Personal Information</h2>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                      <div>
-                        <label htmlFor="fullName" className="block text-xs font-semibold text-gray-700 mb-1">
-                          Full Name (as per SSC) <span className="text-red-500">*</span>
-                        </label>
-                        <div className="relative">
-                          <User className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
-                          <input
-                            type="text"
-                            id="fullName"
-                            name="fullName"
-                            value={formData.fullName}
-                            onChange={handleInputChange}
-                            className="w-full pl-10 pr-3 py-2 text-sm border border-gray-200 rounded focus:border-orange-500 focus:ring-1 focus:ring-orange-200 transition-all"
-                            placeholder="Enter your full name"
-                            required
-                          />
-                        </div>
-                      </div>
-
-                      <div>
-                        <label htmlFor="gender" className="block text-xs font-semibold text-gray-700 mb-1">
-                          Gender <span className="text-red-500">*</span>
-                        </label>
-                        <div className="flex space-x-4 mt-1">
-                          <label className="inline-flex items-center">
-                            <input
-                              type="radio"
-                              name="gender"
-                              value="male"
-                              checked={formData.gender === 'male'}
-                              onChange={handleInputChange}
-                              className="text-orange-600 focus:ring-orange-500"
-                              required
-                            />
-                            <span className="ml-2 text-sm text-gray-700">Male</span>
-                          </label>
-                          <label className="inline-flex items-center">
-                            <input
-                              type="radio"
-                              name="gender"
-                              value="female"
-                              checked={formData.gender === 'female'}
-                              onChange={handleInputChange}
-                              className="text-orange-600 focus:ring-orange-500"
-                              required
-                            />
-                            <span className="ml-2 text-sm text-gray-700">Female</span>
-                          </label>
-                        </div>
-                      </div>
-
-                      <div>
-                        <label htmlFor="educationLevel" className="block text-xs font-semibold text-gray-700 mb-1">
-                          Education <span className="text-red-500">*</span>
-                        </label>
-                        <select
-                          id="educationLevel"
-                          name="educationLevel"
-                          value={formData.educationLevel}
-                          onChange={handleInputChange}
-                          className="w-full px-3 py-2 text-sm border border-gray-200 rounded focus:border-orange-500 focus:ring-1 focus:ring-orange-200 transition-all"
-                          required
-                        >
-                          {educationLevels.map((level) => (
-                            <option key={level.value} value={level.value}>
-                              {level.label}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-
-                      <div>
-                        <label htmlFor="dob" className="block text-xs font-semibold text-gray-700 mb-1">
-                          Date of Birth <span className="text-red-500">*</span>
-                        </label>
-                        <div className="relative">
-                          <Calendar className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
-                          <input
-                            type="text" // Keeping as text to allow custom format like "14th August 1994"
-                            id="dob"
-                            name="dob"
-                            value={formData.dob}
-                            onChange={handleInputChange}
-                            className="w-full pl-10 pr-3 py-2 text-sm border border-gray-200 rounded focus:border-orange-500 focus:ring-1 focus:ring-orange-200 transition-all"
-                            placeholder="e.g., 14th August 1994"
-                            required
-                          />
-                        </div>
-                      </div>
-
-                      <div className="md:col-span-2">
-                        <label htmlFor="collegeName" className="block text-xs font-semibold text-gray-700 mb-1">
-                          Name Of the College <span className="text-red-500">*</span>
-                        </label>
-                        <div className="relative">
-                          <Building className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
-                          <input
-                            type="text"
-                            id="collegeName"
-                            name="collegeName"
-                            value={formData.collegeName}
-                            onChange={handleInputChange}
-                            className="w-full pl-10 pr-3 py-2 text-sm border border-gray-200 rounded focus:border-orange-500 focus:ring-1 focus:ring-orange-200 transition-all"
-                            placeholder="Enter college/university name"
-                            required
-                          />
-                        </div>
-                      </div>
-
-                      {/* <div>
-                        <label htmlFor="aadhaarNumber" className="block text-xs font-semibold text-gray-700 mb-1">
-                          Aadhar Number <span className="text-red-500">*</span>
-                        </label>
-                        <div className="relative">
-                          <Contact className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
-                          <input
-                            type="text" // Consider text for formatting flexibility
-                            id="aadhaarNumber"
-                            name="aadhaarNumber"
-                            value={formData.aadhaarNumber}
-                            onChange={handleInputChange}
-                            className="w-full pl-10 pr-3 py-2 text-sm border border-gray-200 rounded focus:border-orange-500 focus:ring-1 focus:ring-orange-200 transition-all"
-                            placeholder="Enter your Aadhaar number"
-                            required
-                          />
-                        </div>
-                      </div> */}
-
-                      <div>
-                        <label htmlFor="email" className="block text-xs font-semibold text-gray-700 mb-1">
-                          Email-ID <span className="text-red-500">*</span>
-                        </label>
-                        <div className="relative">
-                          <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
-                          <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            value={formData.email}
-                            onChange={handleInputChange}
-                            className="w-full pl-10 pr-3 py-2 text-sm border border-gray-200 rounded focus:border-orange-500 focus:ring-1 focus:ring-orange-200 transition-all"
-                            placeholder="your.email@example.com"
-                            required
-                          />
-                        </div>
-                      </div>
-
-                      <div>
-                        <label htmlFor="phoneNumber" className="block text-xs font-semibold text-gray-700 mb-1">
-                          Phone Number <span className="text-red-500">*</span>
-                        </label>
-                        <div className="relative">
-                          <Phone className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
-                          <input
-                            type="tel"
-                            id="phoneNumber"
-                            name="phoneNumber"
-                            value={formData.phoneNumber}
-                            onChange={handleInputChange}
-                            className="w-full pl-10 pr-3 py-2 text-sm border border-gray-200 rounded focus:border-orange-500 focus:ring-1 focus:ring-orange-200 transition-all"
-                            placeholder="Enter your phone number"
-                            required
-                          />
-                        </div>
-                      </div>
-
-                      <div className="md:col-span-2">
-                        <label htmlFor="residentialAddress" className="block text-xs font-semibold text-gray-700 mb-1">
-                          Residential address <span className="text-red-500">*</span>
-                        </label>
-                        <div className="relative">
-                          <MapPin className="absolute left-3 top-3 w-4 h-4 text-gray-400" />
-                          <textarea
-                            id="residentialAddress"
-                            name="residentialAddress"
-                            value={formData.residentialAddress}
-                            onChange={handleInputChange}
-                            rows={3}
-                            className="w-full pl-10 pr-3 py-2 text-sm border border-gray-200 rounded focus:border-orange-500 focus:ring-1 focus:ring-orange-200 transition-all"
-                            placeholder="Enter your full residential address"
-                            required
-                          ></textarea>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Declaration */}
-                  <div className="border-l-2 border-orange-500 pl-3">
-                    <h2 className="text-lg font-bold text-gray-800 mb-3">Declaration</h2>
-                    <div className="bg-orange-50 rounded p-4">
-                      <label className="flex items-start space-x-2 cursor-pointer">
-                        <input
-                          type="checkbox"
-                          id="declaration"
-                          name="declaration"
-                          checked={formData.declaration}
-                          onChange={handleInputChange}
-                          className="mt-1 h-4 w-4 text-orange-600 rounded focus:ring-orange-500"
-                          required
-                        />
-                        <span className="text-xs text-gray-700">
-                          I hereby declare that all the information provided is true to the best of my knowledge and I understand that any false information may lead to disqualification from the workshop.
-                        </span>
-                      </label>
-                    </div>
-                  </div>
-
-                  {/* Submit Button */}
-                  <div className="text-center pt-4">
-                    <button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-bold py-3 px-8 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 text-sm flex items-center justify-center mx-auto disabled:opacity-50"
-                    >
-                      {isSubmitting ? (
-                        <>
-                          <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>
-                          Registering...
-                        </>
-                      ) : (
-                        <>
-                          Register for Workshop
-                          <ArrowRight className="w-4 h-4 ml-2" />
-                        </>
-                      )}
-                    </button>
-                  </div>
-                </form>
-              </>
-            ) : (
-              // ✅ Thank-you message shown ONLY after form is submitted
-              <div className="text-center py-12">
-                <div className="w-16 h-16 bg-[#26A65B] bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-6">
-                  <CheckCircle className="w-8 h-8 text-[#26A65B]" />
-                </div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-4">Registration Successful!</h3>
-                <p className="text-gray-600 mb-6">
-                  Thank you for registering for our workshop. We look forward to seeing you there!
-                </p>
-                <div className="bg-[#26A65B] bg-opacity-10 rounded-lg p-4">
-                  <p className="text-[#26A65B] font-medium">
-                    📧 You'll receive a confirmation email shortly with workshop details and venue information.
-                  </p>
-                </div>
-              </div>
-            )}
+      {/* Registration: there is no online endpoint yet, so send people to someone who can register them */}
+      <section id="internship-form" className="py-16 lg:py-24 bg-white">
+        <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">Register for a workshop</h2>
+          <p className="text-gray-700 mb-8">
+            Online registration is not available at the moment. Message or call us and our team will register you.
+            Please do not send your Aadhaar number in chat.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <a
+              href="https://wa.me/919188883344?text=I%20want%20to%20register%20for%20a%20drone%20workshop"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-[#F15A24] text-white font-bold px-6 py-3 rounded-lg hover:bg-[#D64A1A] transition-colors duration-200"
+            >
+              Register on WhatsApp
+            </a>
+            <a href="tel:+919188883344" className="border-2 border-gray-300 text-gray-900 font-bold px-6 py-3 rounded-lg hover:bg-gray-100 transition-colors duration-200">
+              Call +91 91888 83344
+            </a>
           </div>
         </div>
       </section>

@@ -1,40 +1,15 @@
 import React, { useState } from 'react';
-import { Download, Award, Users, CheckCircle } from 'lucide-react';
+import { Award, Users, CheckCircle } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import DownloadBrochureForm from './DownloadBrochureForm';
+import { ALL_BROCHURES } from '../data/brochures';
 
 const VideoHeroSection: React.FC = () => {
   const [showBrochureModal, setShowBrochureModal] = useState(false);
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: ''
-  });
   const navigate = useNavigate();
 
   const handleApplyNow = () => {
     navigate('/apply');
-  };
-
-  const handleWatchDemo = () => {
-    // For now, just show the brochure modal - in production this would open a video demo
-    setShowBrochureModal(true);
-  };
-
-  const handleFormSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Here you would integrate with your backend/CRM/WhatsApp
-    console.log('Brochure request:', formData);
-    setShowBrochureModal(false);
-    setFormData({ name: '', email: '', phone: '' });
-    // Trigger actual download
-    alert('Brochure download will start shortly!');
-  };
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
   };
 
   return (
@@ -97,10 +72,10 @@ const VideoHeroSection: React.FC = () => {
                 Apply Now
               </button>
               <button
-                onClick={handleWatchDemo}
+                onClick={() => setShowBrochureModal(true)}
                 className="bg-white text-[#F15A24] text-sm font-semibold px-5 py-2 rounded-md hover:bg-gray-100 transition"
               >
-                Watch Demo
+                Download Brochure
               </button>
             </div>
           </div>
@@ -111,70 +86,23 @@ const VideoHeroSection: React.FC = () => {
 
 
 
-      {/* Brochure Modal */}
+      {/* Brochure Modal: the same form the courses page uses, which sends the lead and the file */}
       {showBrochureModal && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl p-8 max-w-md w-full mx-4 relative">
-            <button
-              onClick={() => setShowBrochureModal(false)}
-              className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-2xl"
-            >
-              ×
-            </button>
-
-            <div className="text-center mb-6">
-              <div className="w-16 h-16 bg-[#F15A24] bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Download className="w-8 h-8 text-[#F15A24]" />
-              </div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-2">
-                Download Course Brochure
-              </h3>
-              <p className="text-gray-600">
-                Get detailed information about all our programs
-              </p>
-            </div>
-
-            <form onSubmit={handleFormSubmit} className="space-y-4">
-              <input
-                type="text"
-                name="name"
-                value={formData.name}
-                onChange={handleInputChange}
-                placeholder="Your Full Name"
-                required
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F15A24] focus:border-transparent"
-              />
-              <input
-                type="email"
-                name="email"
-                value={formData.email}
-                onChange={handleInputChange}
-                placeholder="Email Address"
-                required
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F15A24] focus:border-transparent"
-              />
-              <input
-                type="tel"
-                name="phone"
-                value={formData.phone}
-                onChange={handleInputChange}
-                placeholder="Phone Number"
-                required
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F15A24] focus:border-transparent"
-              />
+        <>
+          <div className="fixed inset-0 bg-black/50 z-50" onClick={() => setShowBrochureModal(false)} />
+          <div className="fixed inset-0 z-50 overflow-y-auto px-4 py-10 pointer-events-none">
+            <div role="dialog" aria-modal="true" aria-label="Download brochure" className="relative bg-white rounded-xl shadow-2xl w-full max-w-md mx-auto p-4 sm:p-5 mt-16 pointer-events-auto">
               <button
-                type="submit"
-                className="w-full bg-[#F15A24] text-white font-bold py-3 px-6 rounded-lg hover:bg-[#D64A1A] transition-colors duration-200"
+                onClick={() => setShowBrochureModal(false)}
+                aria-label="Close"
+                className="absolute top-2 right-3 text-gray-500 hover:text-red-500 text-xl font-bold"
               >
-                Download Now
+                &times;
               </button>
-            </form>
-
-            <p className="text-xs text-gray-500 text-center mt-4">
-              We respect your privacy. No spam, unsubscribe anytime.
-            </p>
+              <DownloadBrochureForm course={ALL_BROCHURES} isDownloadAll onClose={() => setShowBrochureModal(false)} />
+            </div>
           </div>
-        </div>
+        </>
       )}
     </>
   );

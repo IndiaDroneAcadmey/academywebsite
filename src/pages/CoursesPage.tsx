@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { ArrowRight, Filter, Users, Clock, Award, MapPin, Percent, Download } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import DownloadBrochureForm from '../components/DownloadBrochureForm';
+import { ALL_BROCHURES } from '../data/brochures';
 import { coursesData } from '../data/coursesData';
 import { courses, type Course } from '../data/courseCatalog';
 
@@ -260,10 +261,7 @@ const CoursesPage: React.FC = () => {
               </button>
 
               <DownloadBrochureForm
-                course={selectedCourse || {
-                  title: "All Course Brochures",
-                  brochureLink: "https://drive.google.com/uc?export=download&id=11W0xyL1fqKaq__Dvt63K0Gcy6sHDafPc"
-                }}
+                course={selectedCourse || ALL_BROCHURES}
                 isDownloadAll={isDownloadAll}
                 onClose={closeModal}
               />
