@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -24,10 +24,23 @@ import VideoPage from './pages/VideoPage';
 import InternshipPage from './pages/InternshipPage';
 import WorkshopRegistrationPage from './pages/WorkshopRegistrationPage';
 import Batches100Page from './pages/Batches100Page';
+// Theme previews exist only on the development server; production builds leave them out.
+const PreviewApp = import.meta.env.DEV ? lazy(() => import('./themes/PreviewApp')) : null;
+
 //added
 function App() {
   return (
     <Router>
+      <Routes>
+        {PreviewApp && <Route path="/preview/*" element={<Suspense fallback={null}><PreviewApp /></Suspense>} />}
+        <Route path="*" element={<Site />} />
+      </Routes>
+    </Router>
+  );
+}
+
+function Site() {
+  return (
       <div className="min-h-screen bg-white">
         <ScrollToTop />
         <Header />
@@ -56,7 +69,6 @@ function App() {
         <Footer />
         <WhatsAppChatButton />
       </div>
-    </Router>
   );
 }
 
