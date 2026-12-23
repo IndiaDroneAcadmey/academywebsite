@@ -1,19 +1,9 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Mail, Phone, MapPin, Facebook, Twitter, Instagram, Linkedin, Youtube, Send } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 const Footer: React.FC = () => {
-  const [email, setEmail] = useState('');
-  const [isSubscribed, setIsSubscribed] = useState(false);
   const navigate = useNavigate();
-
-  const handleNewsletterSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    console.log('Newsletter subscription:', email);
-    setIsSubscribed(true);
-    setEmail('');
-    setTimeout(() => setIsSubscribed(false), 3000);
-  };
 
   const handleNavigation = (path: string) => {
     navigate(path);
@@ -134,29 +124,15 @@ const socialLinks = [
             <h4 className="text-lg font-bold mb-4">Stay Updated</h4>
             <p className="text-gray-400 mb-4">Get the latest updates on drone careers, industry news, and course announcements.</p>
 
-            {!isSubscribed ? (
-              <form onSubmit={handleNewsletterSubmit} className="mb-4 flex">
-  <input
-    type="email"
-    value={email}
-    onChange={(e) => setEmail(e.target.value)}
-    placeholder="Enter your email"
-    required
-    className="w-54 px-3 py-2 text-sm bg-gray-800 border border-gray-700 rounded-l-lg focus:ring-2 focus:ring-[#F15A24] text-white"
-  />
-  <button
-    type="submit"
-    className="bg-[#F15A24] hover:bg-[#D64A1A] px-3 py-2 rounded-r-lg transition-colors duration-200"
-  >
-    <Send className="w-4 h-4" />
-  </button>
-</form>
-
-            ) : (
-              <div className="bg-[#26A65B] bg-opacity-20 border border-[#26A65B] rounded-lg p-4 mb-4">
-                <p className="text-[#26A65B] font-medium">✅ Successfully subscribed! Check your email.</p>
-              </div>
-            )}
+            <a
+              href="https://wa.me/919188883344?text=Please%20send%20me%20India%20Drone%20Academy%20course%20updates"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-[#F15A24] hover:bg-[#D64A1A] text-white font-medium rounded-lg px-4 py-3 mb-4 transition-colors duration-200"
+            >
+              <Send className="w-4 h-4" />
+              Ask for updates on WhatsApp
+            </a>
 
           <div>
   <h5 className="font-medium mb-4">Follow Us</h5>
