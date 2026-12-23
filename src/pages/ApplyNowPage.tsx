@@ -352,6 +352,7 @@ const ApplyNowPage: React.FC = () => {
                       Are you looking DGCA Pilot Certificate for? *
                     </label>
                     <select
+                      aria-label="Are you looking DGCA Pilot Certificate for?"
                       name="careerPurpose"
                       value={formData.careerPurpose}
                       onChange={handleInputChange}
@@ -371,6 +372,7 @@ const ApplyNowPage: React.FC = () => {
                       How do you know about us? *
                     </label>
                     <select
+                      aria-label="How do you know about us?"
                       name="heardFrom"
                       value={formData.heardFrom}
                       onChange={handleInputChange}

@@ -1,0 +1,31 @@
+ID,Priority,Module,Page,Issue,Status,Fix or next step,Needs owner
+IDA-001,P1,Enquiries,/ (hero),"""Watch Demo"" form sent nothing and claimed a download",Fixed,Uses the working brochure form,No
+IDA-002,P1,Enquiries,Footer,Newsletter box sent nothing and showed success,Fixed,Replaced by a WhatsApp link; no newsletter service exists,Yes: provide a service to restore it
+IDA-003,P1,Enquiries,/applyworkshop,Registration posted to a placeholder address and collected Aadhaar numbers,Fixed,Replaced by WhatsApp and call buttons,Yes: provide a service; confirm Aadhaar is needed
+IDA-004,P1,Contact,Footer,Phone link dialled a placeholder number (98765 43210) while showing the real one,Fixed,Link now dials +91 91888 83344,No
+IDA-005,P1,Contact,/why-ida,WhatsApp button opened a placeholder number,Fixed,Points to the academy number,No
+IDA-006,P1,Contact,All pages,Floating WhatsApp link lacked the 91 country code,Fixed,Country code added,No
+IDA-007,P2,Enquiries,/why-ida,"""Download Brochure"" button did nothing",Fixed,Opens the brochure form,No
+IDA-008,P2,Navigation,Footer,Six course links led to pages that do not exist and fell back to the course list,Fixed,Linked to the nearest real page,Yes: confirm the targets
+IDA-009,P2,SEO,All pages,Every page had the same title and no description,Fixed,Each page sets its own,No
+IDA-010,P2,SEO,/robots.txt /sitemap.xml,Both returned the home page,Fixed,Real files added (39 pages),No
+IDA-011,P2,Navigation,Unknown addresses,Blank page instead of a not-found page,Fixed,Not-found page added and kept out of search,No
+IDA-012,P2,Security,Hosting,"No nosniff, referrer, framing or permissions headers",Fixed in code,Added to vercel.json; takes effect on deploy,No
+IDA-013,P2,Security,Dependencies,25 known vulnerabilities (18 critical) from an unused AWS package,Fixed,Unused packages removed; 3 remain (see IDA-020),No
+IDA-014,P2,Accessibility,All pages,No main landmark,Fixed,Content wrapped in main,No
+IDA-015,P2,Accessibility,/apply /partnerships,Form fields and carousel buttons without names,Fixed,Names added,No
+IDA-016,P3,Layout,/partnerships (phone),Page scrolled sideways by 8 px,Fixed,Overflow clipped,No
+IDA-017,P2,Enquiries,/ (career guide),Form shows no message if sending fails,Open,Add an error message,No
+IDA-018,P2,Content,/blog,Article links return to the blog list,Open,Article data does not match the links,Yes: is the blog wanted?
+IDA-019,P2,Accessibility,Current theme,About 350 text/background pairs below 4.5:1 contrast (mostly white on brand orange),Open,Needs a decision: changing it alters the current theme,Yes
+IDA-020,P2,Security,Dependencies,react-router and i18next advisories need major upgrades,Open,Upgrade and retest routing,No
+IDA-021,P2,Accessibility,Shared component,"One invalid ARIA attribute and one unnamed button on most pages",Open,Locate and fix,No
+IDA-022,P2,Content,Courses,Six courses show different durations on the list and detail pages,Open,Flight Deck shows To be confirmed,Yes: supply correct durations
+IDA-023,P2,Content,Several,"Unverified claims (100% success rate, 2500+ students, money-back guarantee, DGCA 2D/3D Mapping Certification)",Open,Verify or remove,Yes
+IDA-024,P2,Content,/apply and others,2025 batch dates and sample-looking instructor names,Open,Supply current data,Yes
+IDA-025,P2,Privacy,Offer page,"""Untraceable"" offer address is readable in the public repository",Open,Decide whether it matters,Yes
+IDA-026,P2,Security,Hosting,No Content-Security-Policy,Open,Needs testing against video and form services,No
+IDA-027,P2,Privacy,Forms,No consent record or collection notice beside most forms; privacy policy not reviewed,Open,DPDP review,Yes: legal approval
+IDA-028,P2,Security,Form services,"Rate limiting, validation and CORS of the AWS form services not tested",Blocked,No access to the services; production testing not authorised,Yes: access
+IDA-029,P4,Theme,All,Master prompt asks for Existing / Light / Auto; Flight Deck was chosen instead of Light and has no Auto option,Open,Decide whether Auto is wanted,Yes
+IDA-030,P4,Languages,All,Only English is complete (a partial Telugu file exists),Open,Translation phase not started,Yes: reviewers per language

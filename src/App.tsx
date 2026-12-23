@@ -27,6 +27,8 @@ import VideoPage from './pages/VideoPage';
 import InternshipPage from './pages/InternshipPage';
 import WorkshopRegistrationPage from './pages/WorkshopRegistrationPage';
 import Batches100Page from './pages/Batches100Page';
+import NotFoundPage from './pages/NotFoundPage';
+import PageMeta from './components/PageMeta';
 // Loaded only when a visitor picks the Flight Deck theme.
 const deck = () => import('./themes/flightdeck/FlightDeck');
 const DeckHeader = lazy(() => deck().then((m) => ({ default: m.Header })));
@@ -53,11 +55,12 @@ function Site() {
   const deckOn = useTheme().theme === 'flightdeck';
   const { pathname } = useLocation();
   return (
-      <div className={deckOn ? 'fd-site' : 'min-h-screen bg-white'}>
+      <div className={deckOn ? 'fd-site overflow-x-clip' : 'min-h-screen bg-white overflow-x-clip'}>
         <ScrollToTop />
+        <PageMeta />
         <Suspense fallback={null}>
         {deckOn ? <DeckHeader /> : <Header />}
-        <div id="main">
+        <main id="main">
         <Routes>
           <Route path="/" element={deckOn ? <DeckHome /> : <HomePage />} />
           <Route path="/courses" element={deckOn ? <DeckCourses /> : <CoursesPage />} />
@@ -79,8 +82,9 @@ function Site() {
           <Route path="/applyintern" element={<InternshipPage />} />
           <Route path="/applyworkshop" element={<WorkshopRegistrationPage />} />
           <Route path="/9k2p5m8r1v4z7q0s3t6w" element={<Batches100Page />} /> {/* Untraceable path for Centennial 100 Batch Offer */}
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
-        </div>
+        </main>
         <Footer />
         {/* Flight Deck's phone bar has its own WhatsApp button */}
         <div className={deckOn && pathname !== '/apply' ? 'fd-float' : undefined}><WhatsAppChatButton /></div>

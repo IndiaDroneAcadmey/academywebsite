@@ -597,7 +597,7 @@ const ContactPage: React.FC = () => {
 
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <a
-                  href="tel:+91 9188883344"
+                  href="tel:+919188883344"
                   className="bg-white text-[#F15A24] font-bold px-6 py-3 rounded-md hover:bg-gray-100 hover:shadow-md transition"
                 >
                   <Phone className="w-4 h-4 mr-2 inline" />

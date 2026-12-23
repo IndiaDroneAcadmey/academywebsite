@@ -483,7 +483,7 @@ const scrollingLogos = [...collaborators, ...collaborators];
             {/* Left Button */}
             <button
               onClick={() => handleManualScroll('left')}
-              className="absolute -left-4 top-1/2 transform -translate-y-1/2 z-10 bg-white border shadow-md rounded-full w-10 h-10 flex items-center justify-center hover:bg-gray-50 transition-colors"
+              aria-label="Previous" className="absolute -left-4 top-1/2 transform -translate-y-1/2 z-10 bg-white border shadow-md rounded-full w-10 h-10 flex items-center justify-center hover:bg-gray-50 transition-colors"
             >
               <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" />
@@ -550,7 +550,7 @@ const scrollingLogos = [...collaborators, ...collaborators];
             {/* Right Button */}
             <button
               onClick={() => handleManualScroll('right')}
-              className="absolute -right-4 top-1/2 transform -translate-y-1/2 z-10 bg-white border shadow-md rounded-full w-10 h-10 flex items-center justify-center hover:bg-gray-50 transition-colors"
+              aria-label="Next" className="absolute -right-4 top-1/2 transform -translate-y-1/2 z-10 bg-white border shadow-md rounded-full w-10 h-10 flex items-center justify-center hover:bg-gray-50 transition-colors"
             >
               <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
@@ -832,6 +832,7 @@ const scrollingLogos = [...collaborators, ...collaborators];
               <div>
                 <label className="block text-sm font-bold text-gray-700 mb-2"><strong>Full Name *</strong></label>
                 <input
+                  aria-label="Full Name"
                   type="text"
                   name="fullName"
                   value={formData.fullName}
@@ -845,6 +846,7 @@ const scrollingLogos = [...collaborators, ...collaborators];
               <div>
                 <label className="block text-sm font-bold text-gray-700 mb-2">Organization/Company Name</label>
                 <input
+                  aria-label="Organization/Company Name"
                   type="text"
                   name="organization"
                   value={formData.organization}
@@ -857,6 +859,7 @@ const scrollingLogos = [...collaborators, ...collaborators];
               <div>
                 <label className="block text-sm font-bold text-gray-700 mb-2"><strong>Email ID *</strong></label>
                 <input
+                  aria-label="Email ID"
                   type="email"
                   name="email"
                   value={formData.email}
@@ -870,6 +873,7 @@ const scrollingLogos = [...collaborators, ...collaborators];
               <div>
                 <label className="block text-sm font-bold text-gray-700 mb-2"><strong>Mobile Number *</strong></label>
                 <input
+                  aria-label="Mobile Number"
                   type="text"
                   name="mobile"
                   value={formData.mobile}
@@ -883,6 +887,7 @@ const scrollingLogos = [...collaborators, ...collaborators];
               <div>
                 <label className="block text-sm font-bold text-gray-700 mb-2"><strong>City & State *</strong></label>
                 <input
+                  aria-label="City & State"
                   type="text"
                   name="cityState"
                   value={formData.cityState}
@@ -896,6 +901,7 @@ const scrollingLogos = [...collaborators, ...collaborators];
               <div>
                 <label className="block text-sm font-bold text-gray-700 mb-2">Website</label>
                 <input
+                  aria-label="Website"
                   type="url"
                   name="website"
                   value={formData.website}
@@ -988,6 +994,7 @@ const scrollingLogos = [...collaborators, ...collaborators];
               <div>
                 <label className="block text-sm font-bold text-gray-700 mb-2"><strong>Project Vision *</strong></label>
                 <textarea
+                  aria-label="Project Vision"
                   name="projectVision"
                   value={formData.projectVision}
                   onChange={handleInputChange}
@@ -1002,6 +1009,7 @@ const scrollingLogos = [...collaborators, ...collaborators];
               <div>
                 <label className="block text-sm font-bold text-gray-700 mb-2">File Upload (Optional)</label>
                 <input
+                  aria-label="File Upload (Optional)"
                   type="file"
                   name="attachments"
                   onChange={handleInputChange}

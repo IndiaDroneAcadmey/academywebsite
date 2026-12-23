@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import BrochureModal from '../components/BrochureModal';
 import {
   Award,
   Users,
@@ -28,6 +29,7 @@ import {
 } from 'lucide-react';
 
 const WhyIDAPage: React.FC = () => {
+  const [showBrochure, setShowBrochure] = useState(false);
   const [activeStep, setActiveStep] = useState(0);
 
   const journeySteps = [
@@ -863,12 +865,12 @@ const testimonials = [
               Apply Now
               <ArrowRight className="w-5 h-5 ml-2" />
             </a>
-            <button className="bg-transparent border-2 border-white text-white font-bold px-6 py-3 rounded-lg hover:bg-white hover:text-[#F15A24] transition-all duration-200 flex items-center justify-center">
+            <button onClick={() => setShowBrochure(true)} className="bg-transparent border-2 border-white text-white font-bold px-6 py-3 rounded-lg hover:bg-white hover:text-[#F15A24] transition-all duration-200 flex items-center justify-center">
               <Download className="w-5 h-5 mr-2" />
               Download Brochure
             </button>
             <a
-              href="https://wa.me/919876543210"
+              href="https://wa.me/919188883344"
               className="bg-[#25D366] text-white font-bold px-6 py-3 rounded-lg hover:bg-[#20B954] transition-all duration-200"
             >
               Talk to Our Team
@@ -877,6 +879,7 @@ const testimonials = [
         </div>
       </section>
 
+      {showBrochure && <BrochureModal onClose={() => setShowBrochure(false)} />}
     </div>
   );
 };

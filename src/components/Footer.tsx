@@ -21,12 +21,12 @@ const Footer: React.FC = () => {
   ];
 
   const courses = [
-    { name: 'DGCA Pilot Training', href: '/courses/dgca-pilot' },
-    { name: 'Agriculture Drone Training', href: '/courses/agriculture' },
-    { name: 'Women Drone Program', href: '/courses/women-program' },
-    { name: '1-Day Special Courses', href: '/courses/one-day' },
-    { name: 'Corporate Training', href: '/courses/corporate' },
-    { name: 'Advanced Certification', href: '/courses/advanced' }
+    { name: 'DGCA Pilot Training', href: '/courses/dgca-small' },
+    { name: 'Agriculture Drone Training', href: '/courses/agriculture-precision' },
+    { name: 'Women Drone Program', href: '/courses/women-bootcamp' },
+    { name: '1-Day Special Courses', href: '/courses' },
+    { name: 'Corporate Training', href: '/courses/custom-training' },
+    { name: 'Advanced Certification', href: '/courses' }
   ];
 
 const socialLinks = [
@@ -74,7 +74,7 @@ const socialLinks = [
             <div className="space-y-2">
               <div className="flex items-center">
                 <Phone className="w-5 h-5 mr-3 text-[#F15A24]" />
-                <a href="tel:+919876543210" className="text-gray-400 hover:text-[#F15A24]">+91 9188883344</a>
+                <a href="tel:+919188883344" className="text-gray-400 hover:text-[#F15A24]">+91 9188883344</a>
               </div>
               <div className="flex items-start">
                 <MapPin className="w-5 h-5 mr-3 text-[#F15A24] mt-0.5" />
