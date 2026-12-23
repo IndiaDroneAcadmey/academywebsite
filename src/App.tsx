@@ -1,4 +1,7 @@
 import React, { lazy, Suspense } from 'react';
+import { useLocation } from 'react-router-dom';
+import { ThemeProvider, useTheme } from './theme/ThemeContext';
+import { ApplicationProvider } from './apply/ApplicationContext';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -24,33 +27,44 @@ import VideoPage from './pages/VideoPage';
 import InternshipPage from './pages/InternshipPage';
 import WorkshopRegistrationPage from './pages/WorkshopRegistrationPage';
 import Batches100Page from './pages/Batches100Page';
-// Theme previews exist only on the development server; production builds leave them out.
-const PreviewApp = import.meta.env.DEV ? lazy(() => import('./themes/PreviewApp')) : null;
+// Loaded only when a visitor picks the Flight Deck theme.
+const deck = () => import('./themes/flightdeck/FlightDeck');
+const DeckHeader = lazy(() => deck().then((m) => ({ default: m.Header })));
+const DeckHome = lazy(() => deck().then((m) => ({ default: m.Home })));
+const DeckCourses = lazy(() => deck().then((m) => ({ default: m.Courses })));
+const DeckDetail = lazy(() => deck().then((m) => ({ default: m.Detail })));
+const DeckApply = lazy(() => deck().then((m) => ({ default: m.Apply })));
+const DeckBar = lazy(() => deck().then((m) => ({ default: m.ActionBar })));
 
-//added
 function App() {
   return (
-    <Router>
-      <Routes>
-        {PreviewApp && <Route path="/preview/*" element={<Suspense fallback={null}><PreviewApp /></Suspense>} />}
-        <Route path="*" element={<Site />} />
-      </Routes>
-    </Router>
+    <ThemeProvider>
+      <Router>
+        <ApplicationProvider>
+          <Site />
+        </ApplicationProvider>
+      </Router>
+    </ThemeProvider>
   );
 }
 
+// One tree for both themes, so switching does not remount the page and lose what was typed.
 function Site() {
+  const deckOn = useTheme().theme === 'flightdeck';
+  const { pathname } = useLocation();
   return (
-      <div className="min-h-screen bg-white">
+      <div className={deckOn ? 'fd-site' : 'min-h-screen bg-white'}>
         <ScrollToTop />
-        <Header />
+        <Suspense fallback={null}>
+        {deckOn ? <DeckHeader /> : <Header />}
+        <div id="main">
         <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/courses" element={<CoursesPage />} />
-          <Route path="/courses/:slug" element={<CourseDetailPage />} />
+          <Route path="/" element={deckOn ? <DeckHome /> : <HomePage />} />
+          <Route path="/courses" element={deckOn ? <DeckCourses /> : <CoursesPage />} />
+          <Route path="/courses/:slug" element={deckOn ? <DeckDetail /> : <CourseDetailPage />} />
           <Route path="/why-ida" element={<WhyIDAPage />} />
           <Route path="/success-stories" element={<SuccessStoriesPage />} />
-          <Route path="/apply" element={<ApplyNowPage />} />
+          <Route path="/apply" element={deckOn ? <DeckApply /> : <ApplyNowPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/blog/:slug" element={<BlogDetailPage />} />
@@ -66,8 +80,12 @@ function Site() {
           <Route path="/applyworkshop" element={<WorkshopRegistrationPage />} />
           <Route path="/9k2p5m8r1v4z7q0s3t6w" element={<Batches100Page />} /> {/* Untraceable path for Centennial 100 Batch Offer */}
         </Routes>
+        </div>
         <Footer />
-        <WhatsAppChatButton />
+        {/* Flight Deck's phone bar has its own WhatsApp button */}
+        <div className={deckOn && pathname !== '/apply' ? 'fd-float' : undefined}><WhatsAppChatButton /></div>
+        {deckOn && <DeckBar />}
+        </Suspense>
       </div>
   );
 }

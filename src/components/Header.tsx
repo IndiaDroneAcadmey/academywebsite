@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X } from 'lucide-react';
 import { useNavigate, useLocation } from 'react-router-dom';
+import ThemeSelect from '../theme/ThemeSelect';
 
 const Header: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -221,6 +222,7 @@ const Header: React.FC = () => {
             </nav>
 
             <div className="hidden lg:flex items-center space-x-4 lg:ml-12">
+              <ThemeSelect className="text-xs border border-gray-300 rounded-md py-2 px-1 bg-white text-black" />
               <button
                 onClick={() => handleNavigation('/apply')}
                 className="bg-[#F15A24] text-white font-bold px-6 py-3 rounded-lg hover:bg-[#D64A1A] hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200 text-sm"
@@ -354,6 +356,7 @@ const Header: React.FC = () => {
           </nav>
 
           <div className="p-6 border-t border-gray-200 bg-gray-50">
+            <ThemeSelect className="w-full mb-3 text-base border border-gray-300 rounded-lg py-3 px-3 bg-white text-black" />
             <button
               onClick={() => handleNavigation('/apply')}
               className="w-full bg-[#F15A24] text-white font-bold px-6 py-4 rounded-lg hover:bg-[#D64A1A] hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200 text-center text-lg"

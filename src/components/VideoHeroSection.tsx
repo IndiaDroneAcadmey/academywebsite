@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { Award, Users, CheckCircle } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import DownloadBrochureForm from './DownloadBrochureForm';
-import { ALL_BROCHURES } from '../data/brochures';
+import BrochureModal from './BrochureModal';
 
 const VideoHeroSection: React.FC = () => {
   const [showBrochureModal, setShowBrochureModal] = useState(false);
@@ -86,24 +85,7 @@ const VideoHeroSection: React.FC = () => {
 
 
 
-      {/* Brochure Modal: the same form the courses page uses, which sends the lead and the file */}
-      {showBrochureModal && (
-        <>
-          <div className="fixed inset-0 bg-black/50 z-50" onClick={() => setShowBrochureModal(false)} />
-          <div className="fixed inset-0 z-50 overflow-y-auto px-4 py-10 pointer-events-none">
-            <div role="dialog" aria-modal="true" aria-label="Download brochure" className="relative bg-white rounded-xl shadow-2xl w-full max-w-md mx-auto p-4 sm:p-5 mt-16 pointer-events-auto">
-              <button
-                onClick={() => setShowBrochureModal(false)}
-                aria-label="Close"
-                className="absolute top-2 right-3 text-gray-500 hover:text-red-500 text-xl font-bold"
-              >
-                &times;
-              </button>
-              <DownloadBrochureForm course={ALL_BROCHURES} isDownloadAll onClose={() => setShowBrochureModal(false)} />
-            </div>
-          </div>
-        </>
-      )}
+      {showBrochureModal && <BrochureModal onClose={() => setShowBrochureModal(false)} />}
     </>
   );
 };

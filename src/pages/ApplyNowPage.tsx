@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { useApplication } from '../apply/ApplicationContext';
+import { applyCourses, locations } from '../data/applyOptions';
 import {
   Award,
   CheckCircle,
@@ -21,75 +23,12 @@ import {
   ChevronUp,
   HelpCircle
 } from 'lucide-react';
-interface FormData {
-  fullName: string;
-  phone: string;
-  email: string;
-  course: string;
-  location: string;
-  batchDate: string;
-  message: string;
-  Class: string;
-  preferredCourses: string[];
-  city: string;
-  state: string;
-  pinCode: string;
-  isEmployed: string;
-  careerPurpose: string;
-  heardFrom: string;
-  groupDetails: string;
-  discountCode: string;
-}
 
 const ApplyNowPage: React.FC = () => {
-  const [formData, setFormData] = useState<FormData>({
-    fullName: '', phone: '', email: '', course: '', location: '', batchDate: '', message: '',
-    Class: '', preferredCourses: [], city: '', state: '', pinCode: '',
-    isEmployed: '', careerPurpose: '', heardFrom: '', groupDetails: '', discountCode: ''
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const { formData, errors, isSubmitting, isSubmitted, handleInputChange, handleCheckboxChange, handleSubmit } = useApplication();
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
-const courses = [
-  { value: 'dgca-small', label: 'DGCA Small Class (5 Days)' },
-  { value: 'dgca-medium', label: 'DGCA Medium Class (5 Days)' },
-  { value: 'medium-upgrade', label: 'Medium Upgrade (3 Days)' },
-  { value: 'dgca-combined', label: 'Small + Medium Combined (8 Days)' },
-  { value: 'agriculture-spraying', label: 'Agriculture Spraying (3 Days)' },
-  { value: 'site-mapping', label: 'Site Asset Mapping (3 Days)' },
-  { value: 'mining-analysis', label: 'Mining Excavation Analysis (3 Days)' },
-  { value: 'aerial-cinematography', label: 'Aerial Cinematography (3 Days)' },
-  { value: 'data-processing', label: 'Data Processing (3 Days)' },
-  { value: 'drone-assembly-basic', label: 'Drone Assembly Basic (3 Days)' },
-  { value: 'drone-assembly-advanced', label: 'Drone Assembly Advanced (5 Days)' },
-  { value: 'fpv-basic', label: 'FPV Training Basic (3 Days)' },
-  { value: 'fpv-advanced', label: 'FPV Training Advanced (5 Days)' },
-  { value: 'women-bootcamp', label: 'Women Drone Pilot Bootcamp (5 Days)' },
-  { value: 'drone-didi-agri', label: 'Drone-Didi Agri Program (3 Days)' },
-  { value: 'dgca-cinematography-bundle', label: 'DGCA Small + Cinematography (8 Days)' },
-  { value: 'dgca-mapping-bundle', label: 'DGCA Medium + 3D Mapping (8 Days)' },
-  { value: 'ultimate-pro', label: 'Ultimate Pro Bundle (10 Days)' },
-  { value: 'thermal-lidar', label: 'Thermal Inspection & LiDAR (3 Days)' },
-  { value: 'bvlos', label: 'BVLOS Training (2 Days)' },
-  { value: 'safety-incident', label: 'Drone Safety & Incident Response (2 Days)' },
-  { value: 'simulator-refresher', label: 'Simulator Refresher (50 hrs)' },
-  { value: 'online-theory', label: 'Online Theory Crash Course' },
-  { value: 'corporate', label: 'Corporate Training (Flexible)' }
-];
-
-  const allCourses = courses.map(c => c.label);
-
-  const locations = [
-    'Hyderabad, Telangana',
-    'Vijayawada, Andhra Pradesh',
-    'Gurugram, Haryana',
-    'Harsola, Madhya Pradesh',
-    'Meerut, Uttar Pradesh',
-    'Nagpur, Maharashtra',
-    'Belgaum, Karnataka'
-  ];
+  const allCourses = applyCourses.map(c => c.label);
 
   const batchDates = [
     'January 15-20, 2025 (Hyderabad) - DGCA Small',
@@ -124,94 +63,6 @@ const courses = [
       answer: 'We can help arrange accommodation near our training centers. Our team will provide recommendations for hotels and hostels in the area.'
     }
   ];
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
-
-    // Clear error when user starts typing
-    if (errors[name]) {
-      setErrors(prev => ({ ...prev, [name]: '' }));
-    }
-  };
-  const handleCheckboxChange = (courseLabel: string) => {
-    setFormData(prev => {
-      const isChecked = prev.preferredCourses.includes(courseLabel);
-      const updatedCourses = isChecked
-        ? prev.preferredCourses.filter(c => c !== courseLabel)
-        : [...prev.preferredCourses, courseLabel];
-      return { ...prev, preferredCourses: updatedCourses };
-    });
-  };
-
-  const validateForm = (): boolean => {
-    const newErrors: Record<string, string> = {};
-
-
-    if (!formData.fullName.trim()) newErrors.fullName = "Full name is required.";
-    if (!formData.phone.trim()) newErrors.phone = "Phone number is required.";
-    if (!formData.email.trim()) newErrors.email = "Email address is required.";
-
-    if (!formData.location.trim()) newErrors.location = "Location is required.";
-
-    if (!formData.city.trim()) newErrors.city = "City is required.";
-    if (!formData.state.trim()) newErrors.state = "State is required.";
-    if (!formData.pinCode.trim()) newErrors.pinCode = "PIN Code is required.";
-    if (!formData.isEmployed.trim()) newErrors.isEmployed = "Please select employment status.";
-    if (!formData.careerPurpose.trim()) newErrors.careerPurpose = "Please select a career purpose.";
-    if (!formData.heardFrom.trim()) newErrors.heardFrom = "Please tell us how you heard about us.";
-
-    console.log("🛑 Validation Errors:", newErrors);
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
-
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault(); // Prevent default page reload
-
-    console.log("✅ Apply Now clicked");
-
-    const isValid = validateForm(); // Optional: if you have validation
-    if (!isValid) {
-      console.log("❌ Validation failed");
-      return;
-    }
-
-    setIsSubmitting(true);
-
-    try {
-      const response = await fetch("https://ipivcp0xd5.execute-api.ap-south-1.amazonaws.com/PostApplyform", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(formData)
-      });
-
-      console.log("📡 Status Code:", response.status);
-
-      if (!response.ok) {
-        const text = await response.text();
-        throw new Error(`❌ API Error: ${text}`);
-      }
-
-      const result = await response.json();
-      console.log("✅ Success:", result);
-      setIsSubmitted(true);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } catch (error) {
-      console.error("❌ Submission error:", error);
-      alert("Something went wrong! Please try again.");
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-
-
-
 
   const toggleFaq = (index: number) => {
     setOpenFaq(openFaq === index ? null : index);
