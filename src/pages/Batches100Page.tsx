@@ -460,7 +460,7 @@ export default function Batches100Page() {
     </div>
 
     <p class="fine-print">
-      Limited seats. Registration is on a first-come, first-served basis. Course schedule, eligibility and certification follow DGCA guidelines under RPTO Authorization No. 06/2025 (valid February 2025 to February 2030).
+      Limited seats. Registration is on a first-come, first-served basis. Course schedule, eligibility and certification follow DGCA guidelines under RPTO Authorization No. 06/2025.
     </p>
   </div>
 </section>
@@ -484,7 +484,7 @@ export default function Batches100Page() {
         <div class="why-card">
           <div class="why-card-num">01 / Authorisation</div>
           <h4 class="why-card-title">DGCA-authorised RPTO</h4>
-          <p class="why-card-text">Authorization No. 06/2025, valid February 2025 to February 2030. First authorised in 2023.</p>
+          <p class="why-card-text">Authorization No. 06/2025. First authorised in 2023.</p>
         </div>
         <div class="why-card">
           <div class="why-card-num">02 / Government Work</div>

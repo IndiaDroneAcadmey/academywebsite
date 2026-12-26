@@ -46,7 +46,7 @@ export const Home: React.FC = () => {
           <div>
             <h1>Drone pilot training in Hyderabad</h1>
             <p>DGCA-authorised remote pilot training, with practical flying, and skill courses in mapping, agriculture, inspection and filming.</p>
-            <p className="fd-auth">DGCA-authorised Remote Pilot Training Organisation. Authorisation No. 06/2025, valid February 2025 to February 2030.</p>
+            <p className="fd-auth">DGCA-authorised Remote Pilot Training Organisation. Authorisation No. 06/2025.</p>
           </div>
           <form className="fd-finder" onSubmit={(e) => { e.preventDefault(); navigate(`/courses?goal=${goal}`); }}>
             <h2>Find your course</h2>
