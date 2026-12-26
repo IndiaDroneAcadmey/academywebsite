@@ -142,7 +142,7 @@ const CentennialOffer: React.FC = () => {
             setLoading(false);
             setStatus('error',
               `Payment failed: ${response.error.description || 'Unknown error'}. ` +
-              `Please try again or contact us at +91 7799 100 040.`
+              `Please try again or contact us at +91 91888 83344.`
             );
           });
           rzp.open();
@@ -674,7 +674,7 @@ const CentennialOffer: React.FC = () => {
             <path d="M2 8H14M14 8L8 2M14 8L8 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </a>
-        <a href="tel:+917799100040" class="btn-ghost">Or call +91 7799 100 040</a>
+        <a href="tel:+919188883344" class="btn-ghost">Or call +91 91888 83344</a>
       </div>
       <div class="seats-warning">Limited seats &middot; First-come, first-served</div>
     </div>

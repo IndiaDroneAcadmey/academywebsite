@@ -123,7 +123,7 @@ const PrivacyPolicyPage: React.FC = () => {
           subtitle: 'How to Exercise Your Rights',
           items: [
            
-            'Call our privacy helpline at +91 7799100040',
+            'Call our privacy helpline at +91 9188883344',
             'Submit a written request to our office address',
             'Use the privacy settings in your student portal'
           ]
